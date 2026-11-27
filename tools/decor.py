@@ -332,7 +332,7 @@ class Decor:
             for name in ['furnideco','farmers_delight']:
                 shutil.copy2(ROOT/'third_party'/name/'LICENSE',dest/f'{name.upper()}_LICENSE.txt')
             (dest/'DECOR_ATTRIBUTION.txt').write_text('FurniDeco by Arexon (Apache-2.0); Farmer\'s Delight by vectorwing (MIT); Ocean Overhaul by tinyclaw / VoX (MIT).\nModels/textures adapted for Endless Waters. Definitions, interactions and recipes rebuilt; source functionality is not reproduced in full.\n')
-        for script in ['decor.js','decor_logic.js','harpoon.js']:
+        for script in ['decor.js','decor_logic.js','harpoon.js','trap.js']:
             shutil.copy2(ROOT/'scripts'/script,self.bp/'scripts'/script)
 
 

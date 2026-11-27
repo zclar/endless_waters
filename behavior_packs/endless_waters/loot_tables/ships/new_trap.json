@@ -3,7 +3,7 @@
     {
       "rolls": {
         "min": 2,
-        "max": 4
+        "max": 5
       },
       "entries": [
         {
@@ -11,7 +11,13 @@
           "name": "minecraft:gold_ingot",
           "weight": 8,
           "functions": [
-            { "function": "set_count", "count": { "min": 3, "max": 9 } }
+            {
+              "function": "set_count",
+              "count": {
+                "min": 3,
+                "max": 9
+              }
+            }
           ]
         },
         {
@@ -19,7 +25,13 @@
           "name": "minecraft:emerald",
           "weight": 6,
           "functions": [
-            { "function": "set_count", "count": { "min": 2, "max": 6 } }
+            {
+              "function": "set_count",
+              "count": {
+                "min": 2,
+                "max": 6
+              }
+            }
           ]
         },
         {
@@ -27,7 +39,13 @@
           "name": "minecraft:amethyst_shard",
           "weight": 6,
           "functions": [
-            { "function": "set_count", "count": { "min": 4, "max": 8 } }
+            {
+              "function": "set_count",
+              "count": {
+                "min": 4,
+                "max": 8
+              }
+            }
           ]
         },
         {
@@ -35,24 +53,52 @@
           "name": "minecraft:golden_carrot",
           "weight": 2,
           "functions": [
-            { "function": "set_count", "count": { "min": 2, "max": 4 } }
+            {
+              "function": "set_count",
+              "count": {
+                "min": 2,
+                "max": 4
+              }
+            }
           ]
+        },
+        {
+          "type": "empty",
+          "weight": 3
         }
       ]
     },
     {
       "rolls": 1,
       "entries": [
-        { "type": "empty", "weight": 75 },
+        {
+          "type": "empty",
+          "weight": 90
+        },
         {
           "type": "item",
           "name": "minecraft:diamond",
-          "weight": 20,
+          "weight": 6,
           "functions": [
-            { "function": "set_count", "count": 1 }
+            {
+              "function": "set_count",
+              "count": {
+                "min": 1,
+                "max": 2
+              }
+            }
           ]
         },
-        { "type": "item", "name": "minecraft:heart_of_the_sea", "weight": 5 }
+        {
+          "type": "item",
+          "name": "minecraft:heart_of_the_sea",
+          "weight": 1
+        },
+        {
+          "type": "item",
+          "name": "minecraft:golden_apple",
+          "weight": 3
+        }
       ]
     }
   ]

@@ -10,6 +10,7 @@ ROLES={
  'vault':[('gold_ingot',8,2,7),('emerald',8,2,8),('amethyst_shard',7,2,7),('iron_ingot',6,3,8),('gold_nugget',10,5,18)],
  'captain':[('emerald',6,1,5),('gold_ingot',6,1,4),('book',5,1,4),('compass',2,1,1),('amethyst_shard',5,1,4)],
  'navigation':[('paper',9,3,12),('book',5,1,3),('compass',3,1,1),('spyglass',2,1,1),('clock',1,1,1)],
+ 'trap':[('gold_ingot',8,3,9),('emerald',6,2,6),('amethyst_shard',6,4,8),('golden_carrot',2,2,4)],
 }
 
 def build(bp):
@@ -21,7 +22,7 @@ def build(bp):
                     'functions':[{'function':'set_count','count':{'min':lo,'max':hi}}]})
    entries.append({'type':'empty','weight':3 if variant=='new' else 7 if variant=='tattered' else 16})
    pools=[{'rolls':{'min':2,'max':6 if role in ['vault','cargo'] else 5},'entries':entries}]
-   if role in ['vault','captain','salvage']:
+   if role in ['vault','captain','salvage','trap']:
     pools.append({'rolls':1,'entries':[{'type':'empty','weight':90},
       {'type':'item','name':'minecraft:diamond','weight':6,'functions':[{'function':'set_count','count':{'min':1,'max':2}}]},
       {'type':'item','name':'minecraft:heart_of_the_sea','weight':1},
