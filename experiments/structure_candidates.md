@@ -94,3 +94,60 @@ recommended to players or used after the author grants written permission.
 4. **Keep building originals** (the Dreadwake pipeline works and is fully ours) for anything we need exactly as we want it.
 
 Nothing from any of these is included yet; nothing here changes the build.
+
+---
+
+## 2026-11-27 — verified candidates (downloaded and inspected)
+
+### Oceanopolis (MIT) — RECOMMENDED, port-ready
+- Modrinth `oceanopolis`, MIT, 1.0.0 (2022-12-30), Java, ~86 KB jar.
+- Contains 10 small structures (all ~200–3400 blocks):
+  small_boat, big_raft, raft_{red,blue,black,brown,pink,white}_sail,
+  og_seaopolis_sphere, damaged_sphere.
+- Palettes are vanilla + its own `driftwood_*` blocks. Our addon already has
+  near-identical blocks, so porting is a name swap:
+
+  | oceanopolis | endless waters |
+  | --- | --- |
+  | driftwood_planks | `endless:driftwood_plank` |
+  | driftwood_slab / stairs / fence / fence_gate / trapdoor / wall | `endless:decor_ocean_driftwood_plank_*` |
+  | driftwood_crate | `endless:decor_sealed_crate` / `decor_open_crate` |
+  | driftwood_log | **missing** — add one driftwood log block (or reuse stripped oak) |
+  | driftwood_door | **missing** — or swap for spruce_door |
+  | sphere (terracotta/glass) | vanilla, copy verbatim |
+
+- Rafts + raft village potential matches the "raft settlement" plan item; the
+  two spheres are a "sunken sea dome" that could anchor a ruin biome.
+- MIT: port freely with attribution (keep copyright notice + list in THIRD_PARTY_NOTICES).
+
+### Trek (MIT) — inspected, mostly NOT ocean content
+- Modrinth `trek` (B0.6.2.1, 2026-10), MIT. 903 structure files, but they are
+  villages (408), woodland mansions (74), end cities, pillager outposts.
+  Only ~4 ship-ish pieces (end_city ship, ship_pillager). Not useful for the
+  ocean plan beyond what we already have.
+
+### Hopo Better Underwater Ruins (LGPL-3.0-or-later)
+- Modrinth `hopo-better-underwater-ruins`, 11.9M downloads, updated 2026-09.
+  Deep-ocean ruins/cities, fossils, drowned variants. LGPL allows porting with
+  notices kept on the ported files; the whole addon does NOT become LGPL, but
+  the ported structures must carry LGPL notices. Largest content win after
+  Oceanopolis if we want "more ruins" without building from scratch.
+
+### Moog's Ocean Structures — do not use
+- Modrinth license is "LGPL-3.0 with structures ARR": code is LGPL, the actual
+  structure data is All Rights Reserved. Not portable. (Already excluded.)
+
+### TONI / Revamped Shipwrecks / Hopo-as-ARR claims
+- Licensing either inconsistent (ARR on CurseForge despite MIT claims) or
+  CC BY-NC-SA. Do not port.
+
+### Bedrock-native packs (all ARR — recommend-only, cannot bundle)
+Lost World: Forgotten Structures; Abandoned & Ruin Structures; Aqueous Depths;
+Salt & Ships; Monster Structures; Beneath The Sea; Ocean Biomes Add-On (paid).
+These can be listed in the README as companion packs, or permission can be
+requested from their authors. Nothing from these may be copied into this repo.
+
+### Net plan
+1. Port Oceanopolis (MIT): 10 structures, ~1-2 days incl. placement + loot.
+2. If more ruins wanted: port selected Hopo BUR structures (LGPL notices kept).
+3. Everything else stays original (Dreadwake pipeline) or recommended-not-bundled.
