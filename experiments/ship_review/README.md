@@ -17,6 +17,15 @@ boardwalk. It does not change your ocean world; ships do not generate there yet.
 | East | Abandoned | None | `/tp @s 212 -45 42` |
 
 Spawn is **120, -51, -10**. Fly in Creative or use boarding ramps and ladders.
+The interiors are laid out as a winding route rather than a straight
+walkthrough: staggered bulkheads in the hold and gun deck force an S-turn
+path from the stairs down to the brig and vault, with torch-lit gaps marking
+the way. Lower decks carry barnacle and coral growth below the waterline on
+the abandoned hull, and portholes are set into the hull at hold and gun-deck
+levels. The build also dresses the rooms with the addon's full decoration
+range: galley cabinet variants and stores, abyssal pearls and giant clams in
+the vault, canvas rugs, crate salt, aquarium, lamps and bosun's-store gear.
+
 The interiors include six crew berths, cargo stores, a brig, an iron-door vault,
 a galley and mess, ammunition racks, infirmary supplies and a furnished captain's
 cabin with a chart table, instruments, books, seating and canopy beds.

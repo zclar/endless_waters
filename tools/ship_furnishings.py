@@ -12,6 +12,12 @@ def furnish(s):
             s.put(x,y,z,b('endless:decor_'+name,**states));return True
         return False
     def furniture(name,x,y,z,**kw):return prop('rustic_'+name,x,y,z,**kw)
+    def decor(name,x,y,z,d='north',**extra):
+        p=(x,y,z)
+        if s.blocks.get(p,AIR)!=AIR:return False
+        states={'minecraft:cardinal_direction':d}
+        states.update(extra)
+        s.put(x,y,z,b('endless:decor_'+name,**states));return True
     def chest(x,y,z,role='cargo'):
         if s.blocks.get((x,y,z),AIR)!=AIR:return
         s.put(x,y,z,b('chest',facing_direction=2))
@@ -28,6 +34,16 @@ def furnish(s):
             if 23<=x<=25:continue
             for y in range(5,8):
                 if s.blocks.get((x,y,z),AIR)==AIR:s.put(x,y,z,HULL)
+    # Maze baffles: staggered partitions force a serpentine route through the
+    # hold and gun deck. Gaps stay wide enough to walk through; torches mark them.
+    for z,x0,x1,y0 in [(40,16,26,5),(46,22,32,5),(65,17,27,5),(73,22,32,5),
+                       (42,22,32,10),(51,17,27,10),(93,16,22,10)]:
+        for x in range(x0,x1+1):
+            for y in range(y0,y0+4):
+                if s.blocks.get((x,y,z),AIR)==AIR:s.put(x,y,z,HULL)
+    for x,y,z in [(28,5,40),(19,5,46),(28,5,65),(18,5,73),
+                  (19,10,42),(29,10,51),(27,10,93)]:
+        if s.blocks.get((x,y,z),AIR)==AIR:s.put(x,y,z,b('torch'))
     # Forepeak bosun store: rolled canvas, stacked ropes and spare equipment.
     for x,z in [(21,23),(26,24),(20,27),(28,28)]:
         prop('canvas_bundle',x,5,z);prop('rope_coil',x,6,z)
@@ -121,12 +137,82 @@ def furnish(s):
     prop('ocean_anchor',18,19,22);prop('ocean_anchor',30,19,22)
     s.zones={'crew_quarters_and_bosun_store':[5,8],'cargo_brig_and_vault':[5,8],
              'galley_gun_deck_armory_and_infirmary':[10,13],'captains_suite_library_and_chart_room':[15,20],'quarterdeck':[22,25]}
+    # Second pass: dress the ship out with the addon's nautical and galley stock.
+    from pirate_ship import hull_width, CENTER
+    # Bosun's store: workbench and stowed canvas.
+    decor('carpentry_table',24,5,29)
+    decor('ocean_tattered_sail',24,5,24)
+    # Crew berths: floor rugs in the aisle and stools by the bunks.
+    for z in [34,41,48]:prop('galley_canvas_rug',24,5,z)
+    for x,z in [(21,36),(27,43),(21,50)]:furniture('spruce_stool',x,5,z,d='east' if x<24 else 'west')
+    # Galley: cabinet variety, salt pork and a canvas rug under the mess tables.
+    decor('galley_bamboo_cabinet',19,10,23)
+    decor('galley_bamboo_cabinet',29,10,23)
+    decor('galley_rice_bag',18,11,35);decor('galley_rice_bag',30,11,35)
+    decor('galley_straw_bale',17,10,27)
+    prop('galley_canvas_rug',24,10,30)
+    for x in [19,29]:prop('galley_rope_fence',x,10,22,d='north')
+    # Stools and a rug for the infirmary/mess on the gun deck.
+    prop('galley_canvas_rug',24,10,87)
+    furniture('spruce_stool',22,10,88,d='west')
+    furniture('spruce_stool',26,10,88,d='east')
+    # Cargo: salt blocks on the crates for preservation.
+    decor('ocean_salt_block',18,6,69);decor('ocean_salt_block',30,6,70)
+    # Brig: a mug left behind.
+    prop('mug',20,6,88)
+    # The dinghy on deck: supplies lashed amidships.
+    decor('galley_rice_bag',32,17,70)
+    prop('rope_coil',31,17,68)
+    # Cargo hatch corner posts so deckhands do not trip the grating.
+    for hx,hz in [(19,48),(29,48),(19,53),(29,53)]:
+        prop('galley_rope_fence',hx,15,hz,d='north')
+    # Captain's cabin: charts, comforts and exotic cargo from the abyss.
+    decor('rustic_lamp',15,16,91,d='east',**{'endless:lit':True})
+    decor('rustic_lamp',27,16,94,d='north',**{'endless:lit':True})
+    decor('ocean_aquarium',28,15,102,d='north')
+    furniture('plant_pot',20,15,98,d='east')
+    furniture('vase',31,15,89,d='north')
+    # Vault: abyssal pearl caches and coral salvage among the coin.
+    decor('ocean_pearl_block',21,6,97);decor('ocean_pearl_block',27,6,97)
+    decor('ocean_abyssal_pearl_block',24,6,101)
+    decor('ocean_crushed_coral_block',20,6,100);decor('ocean_crushed_coral_block',28,6,100)
+    decor('ocean_giant_clam',22,5,102);decor('ocean_giant_clam',26,5,102)
+    # Portholes set into the hull on two levels, facing outward.
+    for y,zs in [(7,[40,52,64,76]),(12,[37,53,69,85])]:
+        for z in zs:
+            for side in (-1,1):
+                x=CENTER+side*hull_width(z,y)
+                current=s.blocks.get((x,y,z),AIR)
+                if current.name in ('dark_oak_planks','oak_planks','spruce_planks','yellow_terracotta','red_terracotta'):
+                    s.put(x,y,z,b('endless:decor_porthole',**{'minecraft:cardinal_direction':'west' if side<0 else 'east'}))
+    # Abandoned-only: marine growth takes hold below the waterline.
+    if s.variant=='abandoned':
+        import random
+        rng=random.Random(2027)
+        for z in range(13,105,2):
+            for side in (-1,1):
+                for y in (1,2,4):
+                    x=CENTER+side*hull_width(z,y)
+                    cell=s.blocks.get((x,y,z),AIR)
+                    if cell.name not in ('dark_oak_planks','spruce_planks'):continue
+                    if rng.random()<0.14:
+                        pick=rng.random()
+                        name='ocean_barnacle_block' if pick<0.6 else ('ocean_crushed_coral_block' if pick<0.85 else 'ocean_abyssal_coral_block')
+                        s.put(x,y,z,b('endless:decor_'+name,**{'minecraft:cardinal_direction':'west' if side<0 else 'east'}))
+        decor('ocean_glowing_plankton_block',19,5,66)
+        decor('ocean_glowing_plankton_block',29,5,71)
     # Weathering affects props without compromising stairs or the sealed hull.
+    # Portholes and marine growth are structural below the waterline: deleting
+    # them would open the hull, so they never weather away.
+    hull_fittings={'endless:decor_porthole','endless:decor_ocean_barnacle_block',
+                   'endless:decor_ocean_crushed_coral_block','endless:decor_ocean_abyssal_coral_block',
+                   'endless:decor_ocean_glowing_plankton_block'}
     if s.variant!='new':
         import random
         rng=random.Random(730 if s.variant=='tattered' else 731)
         for p,block in list(s.blocks.items()):
             if not block.name.startswith('endless:decor_'):continue
+            if block.name in hull_fittings:continue
             if rng.random() < (.05 if s.variant=='tattered' else .30):
                 s.put(*p,AIR)
             elif s.variant=='abandoned' and 'endless:lit' in dict(block.states):

@@ -9,7 +9,7 @@
   "status": "review only; not integrated into Endless Waters",
   "variants": {
     "new": {
-      "solid_blocks": 17880,
+      "solid_blocks": 18203,
       "actual_block_bounds": [
         [
           3,
@@ -24,7 +24,7 @@
           110
         ]
       ],
-      "palette_entries": 100,
+      "palette_entries": 121,
       "planned_pillagers": 12,
       "crew_positions": [
         [
@@ -101,7 +101,7 @@
             76,
             58
           ],
-          "sha256": "464c1fa454fdf7191f3205ce2b8e1971492029a929d32bcb596b74b884edcb6b"
+          "sha256": "6f7804c4e4fd182723dcda134210021da6311f8ee2c2d1fa73eed1eb6dccbc9b"
         },
         {
           "file": "templates/new/dreadwake_new_1.mcstructure",
@@ -115,7 +115,7 @@
             76,
             58
           ],
-          "sha256": "2af717173cb88c952125b187b719afff579a9b608d2481fe734db9736d8a82a9"
+          "sha256": "c2adcfd146776f6698e44ed4e013f19f36059d99acca260334efaf0d74985079"
         }
       ],
       "rooms": {
@@ -414,7 +414,7 @@
       ]
     },
     "tattered": {
-      "solid_blocks": 17250,
+      "solid_blocks": 17573,
       "actual_block_bounds": [
         [
           3,
@@ -429,7 +429,7 @@
           110
         ]
       ],
-      "palette_entries": 101,
+      "palette_entries": 123,
       "planned_pillagers": 8,
       "crew_positions": [
         [
@@ -486,7 +486,7 @@
             76,
             58
           ],
-          "sha256": "92ea272c0164e1f8d8574cd5b448fe4e855d0414eef8034da95a80c60954df8f"
+          "sha256": "8840570d44fb7c5f398cd8eefdb108c6acd8c72fdde8e958954dc1201502d7b5"
         },
         {
           "file": "templates/tattered/dreadwake_tattered_1.mcstructure",
@@ -500,7 +500,7 @@
             76,
             58
           ],
-          "sha256": "89cae46eeecb0ab12ab5aaa5ab29e38a1614b659945634aeef3ec8a5c12ac3db"
+          "sha256": "139942efba38dd69f6b483bea9f44e3336d2da25ceeba12ccd1bbc24aec459e9"
         }
       ],
       "rooms": {
@@ -799,7 +799,7 @@
       ]
     },
     "abandoned": {
-      "solid_blocks": 15324,
+      "solid_blocks": 15637,
       "actual_block_bounds": [
         [
           3,
@@ -814,7 +814,7 @@
           110
         ]
       ],
-      "palette_entries": 97,
+      "palette_entries": 121,
       "planned_pillagers": 0,
       "crew_positions": [],
       "parts": [
@@ -830,7 +830,7 @@
             76,
             58
           ],
-          "sha256": "94de95ea1a442868f3525b16c864f39ad9dfa66fb20ca6758f08a907661926b8"
+          "sha256": "799f508df84d9ea8cf83e05cff285dcda8b80e5d7c2d7ab61a954a0a9872eb28"
         },
         {
           "file": "templates/abandoned/dreadwake_abandoned_1.mcstructure",
@@ -844,7 +844,7 @@
             76,
             58
           ],
-          "sha256": "a2b631af1a22701d1de366e9261a31224b93548d0676d10fa270cbb5d4608a05"
+          "sha256": "f5786be07f3a96fe4992f6a6f1f7365235be701115e01c9b3ec667fc7feccfc8"
         }
       ],
       "rooms": {
