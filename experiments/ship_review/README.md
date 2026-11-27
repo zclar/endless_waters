@@ -37,11 +37,16 @@ cabin with a chart table, instruments, books, seating and canopy beds.
 Ropes, canvas, bottles, tools, lamps and loose equipment fill out the rooms.
 The weathered variants lose some furnishings; the abandoned vault is breached.
 
-Each ship contains **30 vanilla loot chests**, assigned room-specific native loot
-tables. Contents roll when first opened, with weighted items, varying quantities
-and occasional rare finds. Abandoned stores have a greater chance of missing
-supplies. Reopening a chest does not reroll it. Decorative treasure chests and
-cabinets are props; vanilla chests hold the actual loot. Deck barrels are empty.
+Each ship contains **31 vanilla loot chests**, assigned room-specific native loot
+tables. Contents roll when first opened, with weighted items and quantities.
+The tables scale with the ship's condition: **new** rolls the richest pools
+(~8-13% empty roll, full stack sizes, ~10% rare-find per treasure pool),
+**tattered** is thinner (~17-27% empty, 0.7x quantities, ~6% rare finds),
+**abandoned** is mostly scrap (~25-35% empty, 0.5x quantities, ~3% rare finds,
+no heart of the sea, junk filler items). One of the 31 is the rigged strongbox
+by the vault door. Reopening a chest does not reroll it. Decorative treasure
+chests and cabinets are props; vanilla chests hold the actual loot. Deck
+barrels are empty.
 
 The ships, cannons and wheel are stationary decorations. Furniture is primarily
 decorative; selected props cycle styles or colors and lamps toggle on interaction.

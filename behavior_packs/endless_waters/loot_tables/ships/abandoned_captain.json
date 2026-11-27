@@ -2,8 +2,8 @@
   "pools": [
     {
       "rolls": {
-        "min": 2,
-        "max": 5
+        "min": 1,
+        "max": 3
       },
       "entries": [
         {
@@ -15,7 +15,7 @@
               "function": "set_count",
               "count": {
                 "min": 1,
-                "max": 5
+                "max": 3
               }
             }
           ]
@@ -29,7 +29,7 @@
               "function": "set_count",
               "count": {
                 "min": 1,
-                "max": 4
+                "max": 2
               }
             }
           ]
@@ -43,7 +43,7 @@
               "function": "set_count",
               "count": {
                 "min": 1,
-                "max": 4
+                "max": 2
               }
             }
           ]
@@ -71,28 +71,57 @@
               "function": "set_count",
               "count": {
                 "min": 1,
-                "max": 4
+                "max": 2
               }
             }
           ]
         },
         {
-          "type": "empty",
-          "weight": 16
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "empty",
-          "weight": 90
+          "type": "item",
+          "name": "minecraft:bone",
+          "weight": 5,
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 2,
+                "max": 5
+              }
+            }
+          ]
         },
         {
           "type": "item",
-          "name": "minecraft:diamond",
-          "weight": 6,
+          "name": "minecraft:rotten_flesh",
+          "weight": 4,
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 2,
+                "max": 5
+              }
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "minecraft:stick",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 2,
+                "max": 6
+              }
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "minecraft:spider_eye",
+          "weight": 2,
           "functions": [
             {
               "function": "set_count",
@@ -104,14 +133,31 @@
           ]
         },
         {
-          "type": "item",
-          "name": "minecraft:heart_of_the_sea",
-          "weight": 1
+          "type": "empty",
+          "weight": 18
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "empty",
+          "weight": 97
         },
         {
           "type": "item",
-          "name": "minecraft:golden_apple",
-          "weight": 3
+          "name": "minecraft:diamond",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 1,
+                "max": 1
+              }
+            }
+          ]
         }
       ]
     }
