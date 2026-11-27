@@ -53,3 +53,44 @@ reload. Seabed structures must fit actual floor depth without flattening caves
 or leaving air bubbles. Use vanilla supplies with restrained loot, several
 rotations/variants, and enough spacing for meaningful exploration. Verify a
 small set in-engine before expanding it.
+
+---
+
+## 2026-11-27 findings (license-audited)
+
+Rule used: bundling requires a permissive license (MIT/Apache/CC0/CC-BY). "All
+Rights Reserved" packs cannot be included, ported or repackaged; they can only be
+recommended to players or used after the author grants written permission.
+
+### Bedrock addons (all checked, none bundlable as-is)
+
+| Pack | What it has | License | Usable how |
+| --- | --- | --- | --- |
+| Lost World: Forgotten Structures (Blackeagleeee) | 15 structures incl. giant pirate shipwreck, sunken ocean temple, lighthouse island; vanilla blocks, script-placed | All Rights Reserved | Recommend to players; or ask author for permission to port the wreck/temple |
+| Abandoned & Ruin Structures (NicoTheKid) | Lost Ship, Ocean Guardian Fort, huts, tombs, forts; jigsaw gen, loot, spawners | All Rights Reserved | Recommend only; or ask permission |
+| Aqueous Depths (Rune_The_Shadowmage, Ocean Overhaul port) | Marble ruins, merfolk bastion, trial chambers, soul forge | All Rights Reserved | Recommend only; same author family as our MIT ocean-overhaul adaptation — our porting rights do NOT extend to it |
+| Salt & Ships (Vadcon09) | Full pirate gameplay: sailable ships, 5 structures, naval combat | All Rights Reserved | Recommend only |
+| Monster Structures (XiaoCraft) | Boss-disguised vanilla structures | All Rights Reserved | Not relevant to our design |
+| Beneath The Sea (SolsBros) | Drowned expedition, 10 sites, Leviathan | All Rights Reserved | Recommend only |
+| Ocean Biomes Add-On (HorizonBlocks) | Paid Marketplace pack, ocean structures | Paid / ARR | Skip |
+| Ocean Monument Expansion (V01DR4V3) | Ocean monument expansion, WIP | All Rights Reserved | Skip |
+| Gräf Ships (Alexgraf047) | Sailable ships, ship-building gameplay | All Rights Reserved | Skip |
+
+### Java mods (port candidates, need Java→Bedrock conversion)
+
+| Mod | License | Content | Verdict |
+| --- | --- | --- | --- |
+| Trek | MIT | 150+ structures: ships, ruins, water islands | Best legal source. Port a few structures only; needs block-state and jigsaw→manual conversion |
+| YUNG's Better Ocean Monuments | LGPL-3.0 | Bigger ocean monuments | Possible with LGPL notices kept; heavy port; low priority |
+| Hopo Better Underwater Ruins | AGPL-3.0 | Ocean cities, ruins, fossils | Avoid: copyleft would contaminate the addon; also we already rejected its textures |
+| Revamped Shipwrecks | CC BY-NC-SA 4.0 | Jigsaw shipwrecks | Non-commercial + share-alike; skip |
+| TONI's Better Shipwrecks | Listed as ARR on CurseForge now | Galleons/brigs/longships | Skip (license unusable) |
+
+### Recommended path
+
+1. **Short term:** document the ARR packs above as "recommended companion packs" in the README; players install them alongside Endless Waters. Zero legal risk, instant content.
+2. **Ask permission** on the two best fits (Lost World's shipwreck; Abandoned & Ruin's Lost Ship / Ocean Guardian Fort) — small ARR authors often grant free use to a fellow free addon with credit.
+3. **Port from Trek (MIT)** for the structures we want in-repo: pick 2–3 (a galleon wreck, a small ruin, a sea island). Each is a manual NBT→Bedrock port; budget real time per structure.
+4. **Keep building originals** (the Dreadwake pipeline works and is fully ours) for anything we need exactly as we want it.
+
+Nothing from any of these is included yet; nothing here changes the build.

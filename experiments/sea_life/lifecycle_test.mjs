@@ -7,15 +7,17 @@ const events = {};
 let players = [], poll;
 const warnings = [];
 const context = vm.createContext({console:{warn:m=>warnings.push(m)},Set});
-const api = new vm.SyntheticModule(['world','system','EquipmentSlot','ItemStack'], function(){
+const api = new vm.SyntheticModule(['world','system','EquipmentSlot','ItemStack','GameMode'], function(){
     this.setExport('world', {
-        afterEvents:Object.fromEntries(['playerSpawn','playerLeave'].map(name=>[name,{
+        afterEvents:Object.fromEntries(['playerSpawn','playerLeave','projectileHitBlock','projectileHitEntity','entitySpawn','playerInteractWithBlock'].map(name=>[name,{
             subscribe:fn=>events[name]=fn,
         }])), getAllPlayers:()=>players,
     });
-    this.setExport('system',{runInterval:fn=>poll=fn});
+    this.setExport('system',{runInterval:fn=>poll=fn,runTimeout:(fn)=>fn(),
+        beforeEvents:{startup:{subscribe:fn=>{ /* startup handler registered */ }}}});
     this.setExport('EquipmentSlot',{Head:'head',Chest:'chest',Feet:'feet'});
     this.setExport('ItemStack',class {constructor(typeId,amount){Object.assign(this,{typeId,amount});}});
+    this.setExport('GameMode',{creative:'creative',survival:'survival'});
 },{context});
 const modules = new Map();
 async function load(url){
