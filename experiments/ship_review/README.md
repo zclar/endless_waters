@@ -17,14 +17,19 @@ boardwalk. It does not change your ocean world; ships do not generate there yet.
 | East | Abandoned | None | `/tp @s 212 -45 42` |
 
 Spawn is **120, -51, -10**. Fly in Creative or use boarding ramps and ladders.
-The interiors are laid out as a winding route rather than a straight
-walkthrough: staggered bulkheads in the hold and gun deck force an S-turn
-path from the stairs down to the brig and vault, with torch-lit gaps marking
-the way. Lower decks carry barnacle and coral growth below the waterline on
-the abandoned hull, and portholes are set into the hull at hold and gun-deck
-levels. The build also dresses the rooms with the addon's full decoration
-range: galley cabinet variants and stores, abyssal pearls and giant clams in
-the vault, canvas rugs, crate salt, aquarium, lamps and bosun's-store gear.
+The interiors are divided into many small rooms rather than open decks:
+a forepeak bosun's locker, two crew berths split by a bulkhead, a cargo
+hold serpentine, a walled powder magazine, the brig with an interrogation
+corner, the galley behind its own bulkhead, the gun deck armory and
+infirmary, and a captain's suite split into chart room and berth. The route
+from gangway to vault zig-zags past torch-lit gaps rather than running in a
+straight line. The vault antechamber holds a rigged strongbox: open it and a
+spring needle greets you (poison, slowness, nausea). The build also dresses
+the rooms with the addon's full decoration range: portholes in the hull,
+abyssal pearls and giant clams in the vault, an aquarium and lamps in the
+captain's cabin, galley cabinet variants and stores, crate salt, rugs, and
+abandoned-variant hull growth below the waterline (barnacles, coral,
+glowing plankton).
 
 The interiors include six crew berths, cargo stores, a brig, an iron-door vault,
 a galley and mess, ammunition racks, infirmary supplies and a furnished captain's

@@ -9,7 +9,7 @@
   "status": "review only; not integrated into Endless Waters",
   "variants": {
     "new": {
-      "solid_blocks": 18203,
+      "solid_blocks": 18524,
       "actual_block_bounds": [
         [
           3,
@@ -24,7 +24,7 @@
           110
         ]
       ],
-      "palette_entries": 121,
+      "palette_entries": 124,
       "planned_pillagers": 12,
       "crew_positions": [
         [
@@ -101,7 +101,7 @@
             76,
             58
           ],
-          "sha256": "6f7804c4e4fd182723dcda134210021da6311f8ee2c2d1fa73eed1eb6dccbc9b"
+          "sha256": "b13cfe5ffbb6cbdef8d69d4ca275e22ade1ddeec60a568fa370c6fd952e5b5be"
         },
         {
           "file": "templates/new/dreadwake_new_1.mcstructure",
@@ -115,7 +115,7 @@
             76,
             58
           ],
-          "sha256": "c2adcfd146776f6698e44ed4e013f19f36059d99acca260334efaf0d74985079"
+          "sha256": "00a4508162c4c6a1d6dc7b2467cee4b7df3b2818efe97cfef58fb0a220dfb01e"
         }
       ],
       "rooms": {
@@ -410,11 +410,20 @@
           ],
           "role": "navigation",
           "table": "loot_tables/ships/new_navigation.json"
+        },
+        {
+          "position": [
+            26,
+            5,
+            93
+          ],
+          "role": "trap",
+          "table": "loot_tables/ships/new_trap.json"
         }
       ]
     },
     "tattered": {
-      "solid_blocks": 17573,
+      "solid_blocks": 17894,
       "actual_block_bounds": [
         [
           3,
@@ -429,7 +438,7 @@
           110
         ]
       ],
-      "palette_entries": 123,
+      "palette_entries": 125,
       "planned_pillagers": 8,
       "crew_positions": [
         [
@@ -486,7 +495,7 @@
             76,
             58
           ],
-          "sha256": "8840570d44fb7c5f398cd8eefdb108c6acd8c72fdde8e958954dc1201502d7b5"
+          "sha256": "fa02b31ccecdfb7fc6e62245cea017f91a1cc0325f01b2eb709b7b292b5d0512"
         },
         {
           "file": "templates/tattered/dreadwake_tattered_1.mcstructure",
@@ -500,7 +509,7 @@
             76,
             58
           ],
-          "sha256": "139942efba38dd69f6b483bea9f44e3336d2da25ceeba12ccd1bbc24aec459e9"
+          "sha256": "c66bc966cceadaf75bf657646d848539a615551c4921f4f7785e127485ceb8e1"
         }
       ],
       "rooms": {
@@ -795,11 +804,20 @@
           ],
           "role": "navigation",
           "table": "loot_tables/ships/tattered_navigation.json"
+        },
+        {
+          "position": [
+            26,
+            5,
+            93
+          ],
+          "role": "trap",
+          "table": "loot_tables/ships/tattered_trap.json"
         }
       ]
     },
     "abandoned": {
-      "solid_blocks": 15637,
+      "solid_blocks": 15954,
       "actual_block_bounds": [
         [
           3,
@@ -814,7 +832,7 @@
           110
         ]
       ],
-      "palette_entries": 121,
+      "palette_entries": 123,
       "planned_pillagers": 0,
       "crew_positions": [],
       "parts": [
@@ -830,7 +848,7 @@
             76,
             58
           ],
-          "sha256": "799f508df84d9ea8cf83e05cff285dcda8b80e5d7c2d7ab61a954a0a9872eb28"
+          "sha256": "6867f29e746f39d6ab545e840cf5dc00d349c5c5d5351d845f3a0eb3ccba68fb"
         },
         {
           "file": "templates/abandoned/dreadwake_abandoned_1.mcstructure",
@@ -844,7 +862,7 @@
             76,
             58
           ],
-          "sha256": "f5786be07f3a96fe4992f6a6f1f7365235be701115e01c9b3ec667fc7feccfc8"
+          "sha256": "446b294fce603e93fee0cc857f6497d48eff97974afb8f599e361b160747d078"
         }
       ],
       "rooms": {
@@ -1139,6 +1157,15 @@
           ],
           "role": "navigation",
           "table": "loot_tables/ships/abandoned_navigation.json"
+        },
+        {
+          "position": [
+            26,
+            5,
+            93
+          ],
+          "role": "trap",
+          "table": "loot_tables/ships/abandoned_trap.json"
         }
       ]
     }

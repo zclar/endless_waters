@@ -2,28 +2,28 @@
   "scope": "static block layouts and files; not engine or multiplayer validation",
   "variants": {
     "new": {
-      "solid_blocks": 18203,
+      "solid_blocks": 18524,
       "dry_hull": true,
       "crew_positions_clear": true,
       "nbt_matches_layout": true,
       "furnished": true,
-      "random_loot_chests": 30
+      "random_loot_chests": 31
     },
     "tattered": {
-      "solid_blocks": 17573,
+      "solid_blocks": 17894,
       "dry_hull": true,
       "crew_positions_clear": true,
       "nbt_matches_layout": true,
       "furnished": true,
-      "random_loot_chests": 30
+      "random_loot_chests": 31
     },
     "abandoned": {
-      "solid_blocks": 15637,
+      "solid_blocks": 15954,
       "dry_hull": true,
       "crew_positions_clear": true,
       "nbt_matches_layout": true,
       "furnished": true,
-      "random_loot_chests": 30
+      "random_loot_chests": 31
     }
   },
   "main_addon_sha256": "5d73af7d688bb47b747e49adfed497821231990ee7c4e5a279e13dec5eb6681c"

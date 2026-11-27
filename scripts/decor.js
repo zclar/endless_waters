@@ -4,6 +4,7 @@ import {system} from '@minecraft/server';
 
 import {interactDecor} from './decor_logic.js';
 import './harpoon.js';
+import './trap.js';
 
 system.beforeEvents.startup.subscribe(event=>{
     event.blockComponentRegistry.registerCustomComponent('endless:decor_interact',{

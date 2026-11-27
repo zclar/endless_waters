@@ -34,7 +34,7 @@ def review_packs(server):
         shutil.copytree(ROOT/'behavior_packs/endless_waters'/folder,bp/folder)
     shutil.copytree(ROOT/'resource_packs/endless_waters',rp,dirs_exist_ok=True)
     (bp/'scripts').mkdir(exist_ok=True)
-    for script in ['decor.js','decor_logic.js','harpoon.js']:
+    for script in ['decor.js','decor_logic.js','harpoon.js','trap.js']:
         shutil.copy2(ROOT/'scripts'/script,bp/'scripts'/script)
     (bp/'entities').mkdir(exist_ok=True)
     shutil.copy2(ROOT/'behavior_packs/endless_waters/entities/harpoon.json',bp/'entities/harpoon.json')

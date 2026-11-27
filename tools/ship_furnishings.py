@@ -18,9 +18,9 @@ def furnish(s):
         states={'minecraft:cardinal_direction':d}
         states.update(extra)
         s.put(x,y,z,b('endless:decor_'+name,**states));return True
-    def chest(x,y,z,role='cargo'):
+    def chest(x,y,z,role='cargo',trapped=False):
         if s.blocks.get((x,y,z),AIR)!=AIR:return
-        s.put(x,y,z,b('chest',facing_direction=2))
+        s.put(x,y,z,b('trapped_chest' if trapped else 'chest',facing_direction=2))
         s.loot.append({'position':[x,y,z],'role':role,'table':f'loot_tables/ships/{s.variant}_{role}.json'})
     def table(x,y,z,length=3):
         for zz in range(z,z+length):
@@ -36,11 +36,30 @@ def furnish(s):
                 if s.blocks.get((x,y,z),AIR)==AIR:s.put(x,y,z,HULL)
     # Maze baffles: staggered partitions force a serpentine route through the
     # hold and gun deck. Gaps stay wide enough to walk through; torches mark them.
-    for z,x0,x1,y0 in [(40,16,26,5),(46,22,32,5),(65,17,27,5),(73,22,32,5),
-                       (42,22,32,10),(51,17,27,10),(93,16,22,10)]:
+    for z,x0,x1,y0 in [(40,16,26,5),(46,22,32,5),(65,17,27,5),(73,17,32,5),
+                       (42,22,32,10),(51,17,27,10),(93,16,22,10),(44,16,25,5)]:
         for x in range(x0,x1+1):
             for y in range(y0,y0+4):
                 if s.blocks.get((x,y,z),AIR)==AIR:s.put(x,y,z,HULL)
+    # Bosun's locker doorway at the forepeak, galley door, and the captain's
+    # chart-room/berth split: full walls with a single central opening.
+    for y in range(5,9):
+        for x in range(14,34):
+            if 23<=x<=25:continue
+            if s.blocks.get((x,y,27),AIR)==AIR:s.put(x,y,27,HULL)
+    for y in range(10,14):
+        for x in range(12,37):
+            if 23<=x<=25:continue
+            if s.blocks.get((x,y,34),AIR)==AIR:s.put(x,y,34,HULL)
+    for y in range(15,21):
+        for x in range(12,37):
+            if 24<=x<=25:continue
+            if s.blocks.get((x,y,97),AIR)==AIR:s.put(x,y,97,HULL)
+    # Magazine: enclosed store in the hold, entered from the east side.
+    for y in range(5,9):
+        for z in range(65,73):
+            if z in (70,71):continue
+            if s.blocks.get((22,y,z),AIR)==AIR:s.put(22,y,z,HULL)
     for x,y,z in [(28,5,40),(19,5,46),(28,5,65),(18,5,73),
                   (19,10,42),(29,10,51),(27,10,93)]:
         if s.blocks.get((x,y,z),AIR)==AIR:s.put(x,y,z,b('torch'))
@@ -139,9 +158,36 @@ def furnish(s):
              'galley_gun_deck_armory_and_infirmary':[10,13],'captains_suite_library_and_chart_room':[15,20],'quarterdeck':[22,25]}
     # Second pass: dress the ship out with the addon's nautical and galley stock.
     from pirate_ship import hull_width, CENTER
-    # Bosun's store: workbench and stowed canvas.
+    # Bosun's store: workbench and stowed canvas, behind its own door.
     decor('carpentry_table',24,5,29)
     decor('ocean_tattered_sail',24,5,24)
+    decor('rustic_lamp',24,5,22,'north',**{'endless:lit':True})
+    prop('rope_coil',18,5,25)
+    furniture('spruce_stool',27,5,23,d='north')
+    # Bosun's locker pressure points: berth splits and nook clutter.
+    furniture('shelve',17,5,38,d='east')
+    prop('rustic_book',18,5,37,style=2)
+    furniture('shelve',31,5,53,d='west')
+    prop('rustic_book',29,5,51,style=1)
+    prop('galley_canvas_rug',24,5,47)
+    # Powder magazine stores (the room is walled with a doorway on the east side).
+    prop('powder_keg',19,5,66);prop('powder_keg',20,5,68);prop('powder_keg',19,5,71)
+    prop('cannonballs',17,5,67);prop('cannonballs',21,5,69)
+    if s.blocks.get((23,5,70),AIR)==AIR:s.put(23,5,70,b('torch'))
+    # Galley spills into its new antechamber: bags by the door.
+    prop('galley_rice_bag',21,10,33)
+    # Berth-side touches: a rug and book in each crew bay.
+    prop('galley_canvas_rug',24,5,52)
+    # Brig interrogation corner.
+    furniture('spruce_table',26,5,89,d='north')
+    furniture('spruce_stool',26,5,88,d='south')
+    furniture('spruce_stool',26,5,90,d='north')
+    # Chart room / captain's berth split: lamp for the berth, rug.
+    furniture('plant_pot',29,15,100,d='north')
+    prop('galley_canvas_rug',28,15,100)
+    decor('rustic_lamp',27,15,99,'north',**{'endless:lit':True})
+    # The vault antechamber: a rigged strongbox beside the door lever.
+    chest(26,5,93,'trap',trapped=True)
     # Crew berths: floor rugs in the aisle and stools by the bunks.
     for z in [34,41,48]:prop('galley_canvas_rug',24,5,z)
     for x,z in [(21,36),(27,43),(21,50)]:furniture('spruce_stool',x,5,z,d='east' if x<24 else 'west')
@@ -221,4 +267,4 @@ def furnish(s):
             for y in [5,6]:s.put(24,y,94,AIR)
             for x,z in [(20,97),(28,99),(18,63),(29,82)]:prop('broken_pottery',x,5,z+1)
     # Contents remain lazy native loot tables, never fixed inventories.
-    s.loot=[l for l in s.loot if s.blocks.get(tuple(l['position']),AIR).name=='chest']
+    s.loot=[l for l in s.loot if s.blocks.get(tuple(l['position']),AIR).name in ('chest','trapped_chest')]
