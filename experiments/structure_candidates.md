@@ -213,3 +213,15 @@ Monument Expansion. None can be included without the author's written OK.
 3. Hopo BUR (LGPL) — port 2-3 ruins if we want ancient ruins fast.
 4. Ask permission on 1-2 Bedrock-native packs for structures we love;
    fall back to original builds otherwise.
+
+## 2026-11-27 (3rd pass) — ported and committed
+
+`experiments/ported_ships/` now holds 29 converted structures (19 Valkyrien
+Pirates, 10 Oceanopolis), all MIT-licensed, converted by `tools/port_structure.py`
+with attribution in `THIRD_PARTY_NOTICES.md` and source pins in
+`experiments/ported_ships/README.md`. Loot tables are wired to our ships'
+tables; `og_seaopolis_sphere` is now "The Drowned Reliquary" (full dive set).
+Spawner positions are preserved in the JSON sidecars for the world-gen pass.
+Not yet in-game: structures are not referenced by the addon or any world; the
+showcase world is still pending (needs a Bedrock server or an offline world
+builder).

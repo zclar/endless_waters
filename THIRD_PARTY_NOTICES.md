@@ -40,3 +40,31 @@ Each source has a `decor_source.json` hash receipt. Distributed packs carry the
 licenses and attribution. No upstream scripts are executed. New clutter models,
 ship designs, loot tables and Bedrock conversion code are original to this project.
 This is a selection of adapted assets, not a complete port of these mods.
+
+## Structure ports (unreleased, in experiments/ported_ships/)
+
+Structure files in `experiments/ported_ships/` are conversions of Java `.nbt`
+structures to Bedrock `.mcstructure`, made with `tools/port_structure.py`.
+No upstream code is executed. Sources, pinned by SHA-256:
+
+- **Valkyrien Pirates**, Acrogenous / G_Mungus / Quoissant, MIT
+  (declared in `META-INF/mods.toml` and the Modrinth project license).
+  `valkyrien-pirates-1.9.3-forge.jar`,
+  sha256 `12d17b46d44ef959eea0f235cb98ea185ef32c362d75b496f9d1514df91a2b8f`,
+  https://modrinth.com/mod/valkyrien-pirates
+  Ships/wrecks converted with block-state mapping (stairs/doors/slabs/walls,
+  facing conventions) and loot tables remapped onto the Endless Waters
+  `loot_tables/ships/*` tables. The `pirates:*_spawner_block` entities were
+  not carried over; spawn positions are recorded in the `.json` sidecars for
+  the world-generation pass. `vs_eureka` anchor/helm blocks were mapped onto
+  Endless Waters decor equivalents.
+- **Oceanopolis**, MIT (Modrinth project license).
+  `oceanopolis-1.0.0.jar`,
+  sha256 `5784f9ebef73fbf5ecf220b81b534fc511c75086b6301dc730bba9345017707e`,
+  https://modrinth.com/mod/oceanopolis
+  Rafts, boats and the two sea-sphere structures converted the same way.
+  `og_seaopolis_sphere` was renamed conceptually to "The Drowned Reliquary"
+  and carries the full diving-gear set as its loot table.
+
+Licenses for both projects are MIT; attribution is retained here and in
+`experiments/ported_ships/README.md`. No other structure packs are included.
