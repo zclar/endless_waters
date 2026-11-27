@@ -1,14 +1,14 @@
 # Dreadwake Shipyard — furnished edition
 
-**[Download Dreadwake_Shipyard.mcworld](https://github.com/zclar/endless_waters/raw/refs/heads/main/dist/Dreadwake_Shipyard.mcworld)**
+*The prebuilt review world download was retired on 2026-11-27. Rendered
+previews of the current ships live in
+[../structure_previews/dreadwake](../structure_previews/dreadwake) (PNG views and
+an interactive `VIEW_SHIP.html`). To see the ships in-game, rebuild the review
+world yourself with the commands below — you need a local Bedrock server.*
 
-On Android, open the download with Minecraft, then choose **Dreadwake Shipyard -
-Furnished Edition**. Requires Bedrock **26.60+**. Import as a new world: previously
-imported copies do not update. Both decoration packs are bundled and activated.
-No experiments or setup commands are required.
-
-This separate flat Creative world contains three water docks and a labeled
-boardwalk. It does not change your ocean world; ships do not generate there yet.
+The review world is a separate flat Creative world containing three water
+docks and a labeled boardwalk. It does not change your ocean world; ships do
+not generate there yet.
 
 | Dock | Variant | Crew | Main-deck teleport |
 | --- | --- | --- | --- |

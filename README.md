@@ -5,15 +5,12 @@
 **Version 0.6.0 — furniture, nautical decorations, foods and a recoverable harpoon.** On your phone, tap the link above,
 then open **Endless_Waters.mcaddon** with Minecraft. The file contains both packs.
 
-## ⛵ [Download the pirate-ship review world (.mcworld)](https://github.com/zclar/endless_waters/raw/refs/heads/main/dist/Dreadwake_Shipyard.mcworld)
-
-**Dreadwake Shipyard - Furnished Edition:** a separate flat Creative world with
-new, tattered and abandoned ships, furnished cabins, crew quarters, galley,
-cargo hold, brig and treasure vault. Each ship has 30 randomized loot chests;
-the new/tattered ships have pillager crews. Open the file with Minecraft and
-select **Dreadwake Shipyard - Furnished Edition**. Import as a new world.
-Requires Bedrock **26.60+**; the included decoration packs activate with the world.
-[World details and ship coordinates](experiments/ship_review/README.md).
+**Dreadwake Shipyard review world:** retired as a download on 2026-11-27.
+Rendered previews of the current ships (interiors, rooms, maze layout) are in
+[experiments/structure_previews/dreadwake](experiments/structure_previews/dreadwake);
+the viewer and PNGs are regenerated from the current ship data. Rebuild the
+review world yourself with `python3 tools/build_ship_review.py` if you have a
+Bedrock server (see [shipyard notes](experiments/ship_review/README.md)).
 
 **174 new catalog entries:** furniture, nautical and galley props, 14 foods,
 and a throwable harpoon. Use a stonecutter with driftwood planks (or iron for

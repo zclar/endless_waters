@@ -3,9 +3,10 @@
 **Preview only. This ship has not been added to the Endless Waters addon or
 world generation.** Review the design before integration.
 
-**Now playable:** [download the separate flat shipyard world](https://github.com/zclar/endless_waters/raw/refs/heads/main/dist/Dreadwake_Shipyard.mcworld)
-with fully furnished interiors and actual pillager crews.
-[Instructions and coordinates](../../ship_review/README.md).
+The flat review world download was retired on 2026-11-27; to see the ship
+in-game, rebuild it locally with `python3 tools/build_ship_review.py` (needs a
+Bedrock server) — see [the shipyard notes](../../ship_review/README.md).
+The pictures and the 3D viewer below show the current build.
 
 An original block-built galleon, **111 blocks long** including its rudder, up to **43 blocks across
 the sails**, with a **31-block hull beam**. The new and tattered versions are
