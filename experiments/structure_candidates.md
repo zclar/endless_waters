@@ -151,3 +151,65 @@ requested from their authors. Nothing from these may be copied into this repo.
 1. Port Oceanopolis (MIT): 10 structures, ~1-2 days incl. placement + loot.
 2. If more ruins wanted: port selected Hopo BUR structures (LGPL notices kept).
 3. Everything else stays original (Dreadwake pipeline) or recommended-not-bundled.
+
+---
+
+## 2026-11-27 (2nd pass) — downloaded and inspected candidates
+
+Everything below was actually downloaded and parsed (palettes counted, block
+namespaces listed). Sizes are uncompressed block counts.
+
+### Valkyrien Pirates (MIT) — best source of full ships
+- Modrinth `valkyrien-pirates`, MIT, v1.9.3, Forge 1.20.1.
+- 45 structures. Ships (14): whydah, queen-annes-revenge (~40k blocks),
+  midnight-barracuda (~60k), hispaniola, the-heart-attack, whydah-ghost,
+  phantom-leviathan, revenge, eye-of-horus, deep-sea-moray, antelope,
+  barnacle-hopper, anetum-contatum, plus 3 full-size wrecks
+  (wrecked-whydah ~153k blocks, wrecked-midnight-barracuda ~60k,
+  wrecked-antelope) and friendly_raft.
+- Palettes are almost entirely vanilla. Modded blocks per ship (2–5 total):
+  `vs_eureka:floater` (physics anchor, 1), `pirates:dispenser_cannon_block`,
+  `pirates:cannon_priming_block`, `pirates:crew_spawner_block`,
+  `pirates:motion_invoking_block`, `vs_eureka:*_ship_helm`. All are
+  replaceable with vanilla stand-ins (e.g. helm -> composter/oak fence,
+  cannons -> blackstone/anvil) or dropped.
+- MIT: port freely with attribution. Conversion is Java .nbt -> Bedrock
+  .mcstructure (nbt-to-mcstructure exists; state mapping needed for a handful
+  of blocks). Best effort/benefit ratio for "more ships".
+
+### Oceanopolis (MIT) — rafts and boats, trivially portable
+- Modrinth `oceanopolis`, MIT, v1.0.0. 10 structures: big_raft, 8 sail-color
+  rafts, small_boat, plus 2 sea-dome spheres (terracotta/glass).
+- Uses only vanilla + its own `driftwood_*` blocks, which map 1:1 onto our
+  `endless:driftwood_plank` and `endless:decor_ocean_driftwood_*` set.
+  Porting is a find/replace plus a Java->Bedrock NBT conversion.
+
+### Pirates Awakened (MIT) — small set, still useful
+- Modrinth `pirates-awakened`, MIT, v1.0.0. 4 structures: shipwreck_rock,
+  cannon_tower, house, campfire. Small, vanilla-ish, cheap to port.
+
+### Hopo Better Underwater Ruins (LGPL-3.0-or-later) — big underwater content
+- Modrinth `hopo-better-underwater-ruins`, 11.9M downloads, updated 2026-09.
+  Underwater ruins, cities, fossils; per-file license headers required in a
+  port. Largest ready-made underwater library that is legally portable.
+
+### YUNG's Better Ocean Monuments (LGPL-3.0)
+- ~200 structure pieces (kelp/monument pieces). Monument-focused, not ships.
+  Only if we want to rebuild ocean monuments; low priority for this project.
+
+### Moog's Ocean Structures — excluded (structures are ARR)
+### Atlantis (LGPL-3.0) — ocean dimension + shipwreck w/ treasure; heavy port, low priority
+### Trek (MIT) — 903 structures but 90% villages/outposts; only ~4 ship pieces. Not useful for us.
+
+### Bedrock-native packs — all All Rights Reserved (cannot bundle; permission or recommendation only)
+Lost World: Forgotten Structures; Abandoned & Ruin Structures; Salt & Ships;
+Monster Structures; Aqueous Depths; Beneath The Sea; Gräf Ships; Ocean
+Monument Expansion. None can be included without the author's written OK.
+
+### Suggested order (pending user's pick)
+1. Oceanopolis (MIT) — 10 structures, hours of work, fills "rafts/boats" gap.
+2. Valkyrien Pirates (MIT) — pick 2-3 ships/wrecks to convert (whydah,
+   queen-annes-revenge, wrecked-whydah). Days of work, highest payoff.
+3. Hopo BUR (LGPL) — port 2-3 ruins if we want ancient ruins fast.
+4. Ask permission on 1-2 Bedrock-native packs for structures we love;
+   fall back to original builds otherwise.
