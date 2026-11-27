@@ -6,6 +6,7 @@ import './decor.js';
 
 const BASE = 'endless:flippers_base';
 const BOOST = 'endless:flippers_boost';
+const LEGS = 'endless:dive_leggings';
 const near = (a,b) => Math.abs(a-b)<0.000001;
 
 function refresh(player, effect, duration, threshold) {
@@ -30,6 +31,14 @@ export function updateDivingGear(player) {
         if (submerged) refresh(player,'night_vision',300,230);
     }
     if (chest==='endless:oxygen_tank') refresh(player,'water_breathing',100,40);
+    const legs=equipment.getEquipment(EquipmentSlot.Legs)?.typeId;
+    if (legs===LEGS) {
+        const loc = player.location;
+        const feet = player.dimension.getBlock({x:Math.floor(loc.x),y:Math.floor(loc.y),z:Math.floor(loc.z)});
+        if (feet && ['minecraft:water','minecraft:flowing_water','minecraft:kelp','minecraft:seagrass','minecraft:bubble_column'].includes(feet.typeId)) {
+            refresh(player,'dolphins_grace',100,60);
+        }
+    }
 
     const previous=player.getDynamicProperty(BASE);
     if (feet!=='endless:flippers' && typeof previous!=='number') return;

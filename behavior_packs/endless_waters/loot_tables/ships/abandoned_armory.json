@@ -137,6 +137,35 @@
           "weight": 18
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "name": "endless:deep_sea_helmet",
+          "weight": 2
+        },
+        {
+          "type": "item",
+          "name": "endless:oxygen_tank",
+          "weight": 2
+        },
+        {
+          "type": "item",
+          "name": "endless:flippers",
+          "weight": 2
+        },
+        {
+          "type": "item",
+          "name": "endless:dive_leggings",
+          "weight": 2
+        },
+        {
+          "type": "empty",
+          "weight": 96
+        }
+      ]
     }
   ]
 }

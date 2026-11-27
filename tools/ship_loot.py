@@ -24,13 +24,13 @@ ROLES = {
 
 # Decay profile per variant: empty weight, quantity scale, roll range, rare-find pool.
 VARIANTS = {
- 'new':      {'empty': 3,  'qty': 1.0, 'rolls': (2, 6),
+ 'new':      {'empty': 3,  'qty': 1.0, 'rolls': (2, 6), 'dive_empty': 88,
               'rare': [('minecraft:diamond',6,1,2),('minecraft:heart_of_the_sea',1,1,1),('minecraft:golden_apple',3,1,1)],
               'rare_empty': 90, 'junk': []},
- 'tattered': {'empty': 9,  'qty': 0.7, 'rolls': (2, 5),
+ 'tattered': {'empty': 9,  'qty': 0.7, 'rolls': (2, 5), 'dive_empty': 92,
               'rare': [('minecraft:diamond',3,1,1),('minecraft:golden_apple',1,1,1)],
               'rare_empty': 94, 'junk': [('minecraft:bone',3,1,3),('minecraft:rotten_flesh',2,1,3)]},
- 'abandoned':{'empty': 18, 'qty': 0.5, 'rolls': (1, 4),
+ 'abandoned':{'empty': 18, 'qty': 0.5, 'rolls': (1, 4), 'dive_empty': 96,
               'rare': [('minecraft:diamond',1,1,1)],
               'rare_empty': 97, 'junk': [('minecraft:bone',5,2,5),('minecraft:rotten_flesh',4,2,5),
                                           ('minecraft:stick',3,2,6),('minecraft:spider_eye',2,1,2)]},
@@ -59,6 +59,14 @@ def build(bp):
             entries.append({'type': 'empty', 'weight': prof['empty']})
             rolls = {'min': prof['rolls'][0], 'max': prof['rolls'][1] if role in ['vault', 'cargo'] else prof['rolls'][1] - 1}
             pools = [{'rolls': rolls, 'entries': entries}]
+            if role in ['armory', 'vault', 'cargo']:
+                pools.append({'rolls': 1, 'entries': [
+                    {'type': 'item', 'name': 'endless:deep_sea_helmet', 'weight': 2},
+                    {'type': 'item', 'name': 'endless:oxygen_tank', 'weight': 2},
+                    {'type': 'item', 'name': 'endless:flippers', 'weight': 2},
+                    {'type': 'item', 'name': 'endless:dive_leggings', 'weight': 2},
+                    {'type': 'empty', 'weight': prof['dive_empty']},
+                ]})
             if role in ['vault', 'captain', 'salvage', 'trap']:
                 pools.append({'rolls': 1,
                               'entries': [{'type': 'empty', 'weight': prof['rare_empty']}] +
@@ -66,6 +74,23 @@ def build(bp):
                                             'functions': [{'function': 'set_count', 'count': {'min': lo, 'max': hi}}]}
                                           for n, w, lo, hi in prof['rare']]})
             save(bp / f'loot_tables/ships/{variant}_{role}.json', {'pools': pools})
+    # The Drowned Reliquary (oceanopolis sphere): all four dive pieces guaranteed.
+    save(bp / 'loot_tables/ships/reliquary.json', {'pools': [
+        {'rolls': 1, 'entries': [
+            {'type': 'item', 'name': 'endless:deep_sea_helmet'},
+            {'type': 'item', 'name': 'endless:oxygen_tank'},
+            {'type': 'item', 'name': 'endless:flippers'},
+            {'type': 'item', 'name': 'endless:dive_leggings'},
+        ]},
+        {'rolls': 1, 'entries': [
+            {'type': 'item', 'name': 'minecraft:heart_of_the_sea', 'weight': 1},
+            {'type': 'item', 'name': 'minecraft:prismarine_crystals', 'weight': 4,
+             'functions': [{'function': 'set_count', 'count': {'min': 2, 'max': 6}}]},
+            {'type': 'item', 'name': 'minecraft:prismarine_shard', 'weight': 6,
+             'functions': [{'function': 'set_count', 'count': {'min': 4, 'max': 10}}]},
+            {'type': 'empty', 'weight': 3},
+        ]},
+    ]})
 
 if __name__ == '__main__':
     # Print the effective odds so the tables can be eyeballed without the game.

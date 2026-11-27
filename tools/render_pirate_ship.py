@@ -172,7 +172,7 @@ def font(size, bold=False):
     return ImageFont.truetype('DejaVuSans' + ('-Bold' if bold else '') + '.ttf', size)
 
 
-def render(ship, name, camera=(1.5, .95, -1.3), cut=None):
+def render(ship, name, camera=(1.5, .95, -1.3), cut=None, title='THE DREADWAKE'):
     faces = mesh(ship, cut)
     length = math.sqrt(sum(v * v for v in camera))
     eye = tuple(v / length for v in camera)
@@ -216,13 +216,13 @@ def render(ship, name, camera=(1.5, .95, -1.3), cut=None):
                 a = tuple(points[0][i] * (1 - t) + points[1][i] * t for i in range(3))
                 bb = tuple(points[3][i] * (1 - t) + points[2][i] * t for i in range(3))
                 draw.line([project(a), project(bb)], fill=(70, 65, 53), width=1)
-    title = 'THE DREADWAKE'
+    pass  # title passed in
     draw.text((65, 37), title, font=font(42, True), fill=(29, 54, 57))
     label = ship.variant.upper() + {None: '', 'section': ' / INTERIOR SECTION', 14: ' / GUN DECK',
                                     9: ' / LOWER HOLD', 21: ' / MAIN DECK + CABIN'}[cut]
     draw.text((67, 91), label, font=font(21), fill=(59, 92, 93))
     draw.text((width - 660, 47), 'ORIGINAL BEDROCK BUILD · REVIEW 01', font=font(22), fill=(53, 88, 90))
-    draw.text((65, height - 100), f'116-block build envelope  /  three masts  /  {len(ship.crew)} planned pillagers', font=font(23), fill=(29, 59, 63))
+    draw.text((65, height - 100), getattr(ship, 'tagline', f'{len(ship.blocks)} blocks  /  {len(ship.crew)} crew planned'), font=font(23), fill=(29, 59, 63))
     draw.text((65, height - 61), 'Rendered from the structure blocks. Approximate materials; not a Minecraft screenshot.', font=font(20), fill=(70, 98, 100))
     image.save(OUT / name)
     print(name, len(faces), 'faces')

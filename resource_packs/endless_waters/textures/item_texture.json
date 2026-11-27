@@ -8,6 +8,9 @@
     "endless_oxygen_tank": {
       "textures": "textures/items/endless/oxygen_tank"
     },
+    "endless_dive_leggings": {
+      "textures": "textures/items/endless/dive_leggings"
+    },
     "endless_flippers": {
       "textures": "textures/items/endless/flippers"
     },
